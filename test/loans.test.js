@@ -4,7 +4,11 @@ import { memoryStore } from "../src/adapters/memory-store.js";
 import { server } from "../src/adapters/http.js";
 
 async function app(t) {
-  const running = server(memoryStore([{ id: "drill", name: "Cordless drill" }]), () => new Date("2026-03-01T00:00:00Z"));
+  const running = server(memoryStore([
+    { id: "drill", name: "Cordless drill" },
+    { id: "ladder", name: "Step ladder" },
+    { id: "saw", name: "Hand saw" },
+  ]), () => new Date("2026-03-01T00:00:00Z"));
   await new Promise((done) => running.listen(0, done));
   t.after(() => running.close());
   const url = `http://localhost:${running.address().port}`;
@@ -22,4 +26,14 @@ test("a tool that is out cannot be borrowed again", async (t) => {
   const lend = await app(t);
   await lend({ toolId: "drill", memberId: "sam" });
   assert.equal((await lend({ toolId: "drill", memberId: "alex" })).status, 409);
+});
+
+test("a member with two tools out is refused a third, and nothing is lent", async (t) => {
+  const lend = await app(t);
+  await lend({ toolId: "drill", memberId: "sam" });
+  await lend({ toolId: "ladder", memberId: "sam" });
+  const refused = await lend({ toolId: "saw", memberId: "sam" });
+  assert.equal(refused.status, 409);
+  assert.equal(typeof (await refused.json()).error, "string");
+  assert.equal((await lend({ toolId: "saw", memberId: "alex" })).status, 201);
 });

@@ -4,7 +4,7 @@ import { lendTool } from "../application/lend-tool.js";
 import { Refused } from "../domain/loan.js";
 
 const openapi = readFileSync(new URL("../../openapi.json", import.meta.url));
-const STATUS = { no_tool: 404, tool_out: 409 };
+const STATUS = { no_tool: 404, tool_out: 409, member_at_limit: 409 };
 
 export function server(store, today = () => new Date()) {
   return createServer(async (req, res) => {
