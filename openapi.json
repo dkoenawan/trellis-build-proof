@@ -1,0 +1,14 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "acme-lend", "version": "1.0.0" },
+  "paths": {
+    "/tools": { "get": { "summary": "Every tool", "responses": { "200": { "description": "The tools" } } } },
+    "/loans": {
+      "post": {
+        "summary": "Lend a tool to a member",
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["toolId", "memberId"] } } } },
+        "responses": { "201": { "description": "The loan" }, "404": { "description": "No such tool" }, "409": { "description": "The tool is already out" } }
+      }
+    }
+  }
+}
