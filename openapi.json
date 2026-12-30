@@ -20,7 +20,7 @@
       "post": {
         "summary": "Lend a tool to a member",
         "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["toolId", "memberId"], "properties": { "toolId": { "type": "string" }, "memberId": { "type": "string", "minLength": 1 } } } } } },
-        "responses": { "201": { "description": "The loan" }, "400": { "description": "The request cannot be read, or memberId is not a name" }, "404": { "description": "No such tool" }, "409": { "description": "The tool is already out, or the member has two tools out" } }
+        "responses": { "201": { "description": "The loan" }, "400": { "description": "The request cannot be read, or memberId is not a name", "content": { "application/json": { "schema": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } } } } }, "404": { "description": "No such tool" }, "409": { "description": "The tool is already out, or the member has two tools out", "content": { "application/json": { "schema": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } } } } } }
       }
     }
   }

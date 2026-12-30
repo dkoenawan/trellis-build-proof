@@ -63,3 +63,10 @@ test("a loan without a member's name as text is refused", async (t) => {
   }
   assert.equal((await lend({ toolId: "drill", memberId: "sam" })).status, 201);
 });
+
+test("a member whose name has a space sees what they have out", async (t) => {
+  const lend = await app(t);
+  await lend({ toolId: "drill", memberId: "Sam Lee" });
+  const res = await lend.loansOf("Sam%20Lee");
+  assert.deepEqual(await res.json(), [{ toolId: "drill", memberId: "Sam Lee", due: "2026-03-08" }]);
+});
