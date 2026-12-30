@@ -21,7 +21,7 @@ export function newLoan(tool, memberId, today, openLoans) {
     throw new Refused("tool_out", `${tool.name} is already out`);
   }
   if (loansOf(memberId, openLoans).length >= LOAN_LIMIT) {
-    throw new Refused("member_at_limit", `${memberId} already has ${LOAN_LIMIT} tools out`);
+    throw new Refused("member_at_limit", `${memberId} already has ${LOAN_LIMIT} tools out, so ${tool.name} was not lent`);
   }
   const due = new Date(today);
   due.setUTCDate(due.getUTCDate() + LOAN_DAYS);

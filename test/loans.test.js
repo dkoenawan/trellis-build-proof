@@ -36,7 +36,7 @@ test("a member with two tools out is refused a third, and nothing is lent", asyn
   assert.equal((await lend({ toolId: "ladder", memberId: "sam" })).status, 201);
   const refused = await lend({ toolId: "saw", memberId: "sam" });
   assert.equal(refused.status, 409);
-  assert.equal(typeof (await refused.json()).error, "string");
+  assert.deepEqual(await refused.json(), { error: "sam already has 2 tools out, so Hand saw was not lent" });
   assert.equal((await lend({ toolId: "saw", memberId: "alex" })).status, 201);
 });
 
