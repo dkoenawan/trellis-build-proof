@@ -2,4 +2,4 @@
 
 | Principle | What it means | What it rules out |
 |---|---|---|
-| **Rules in one place** | A lending rule lives in the domain | The same rule in a request handler |
+| **Small** | The least code that does the job | A framework for four requests |
