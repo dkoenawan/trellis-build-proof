@@ -3,6 +3,13 @@
   "info": { "title": "acme-lend", "version": "1.0.0" },
   "paths": {
     "/tools": { "get": { "summary": "Every tool", "responses": { "200": { "description": "The tools" } } } },
+    "/members/{memberId}/loans": {
+      "get": {
+        "summary": "What a member has out",
+        "parameters": [{ "name": "memberId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "The member's open loans, each with toolId, memberId and due. Empty when nothing is out" } }
+      }
+    },
     "/loans": {
       "post": {
         "summary": "Lend a tool to a member",

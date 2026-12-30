@@ -12,7 +12,9 @@ async function app(t) {
   await new Promise((done) => running.listen(0, done));
   t.after(() => running.close());
   const url = `http://localhost:${running.address().port}`;
-  return (body) => fetch(`${url}/loans`, { method: "POST", body: JSON.stringify(body) });
+  const lend = (body) => fetch(`${url}/loans`, { method: "POST", body: JSON.stringify(body) });
+  lend.loansOf = (memberId) => fetch(`${url}/members/${memberId}/loans`);
+  return lend;
 }
 
 test("a member borrows a tool for seven days", async (t) => {
@@ -36,4 +38,13 @@ test("a member with two tools out is refused a third, and nothing is lent", asyn
   assert.equal(refused.status, 409);
   assert.equal(typeof (await refused.json()).error, "string");
   assert.equal((await lend({ toolId: "saw", memberId: "alex" })).status, 201);
+});
+
+test("a member's open loans are listed with their due dates", async (t) => {
+  const lend = await app(t);
+  await lend({ toolId: "drill", memberId: "sam" });
+  await lend({ toolId: "ladder", memberId: "alex" });
+  const res = await lend.loansOf("sam");
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), [{ toolId: "drill", memberId: "sam", due: "2026-03-08" }]);
 });
