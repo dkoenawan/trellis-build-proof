@@ -3,11 +3,24 @@
   "info": { "title": "acme-lend", "version": "1.0.0" },
   "paths": {
     "/tools": { "get": { "summary": "Every tool", "responses": { "200": { "description": "The tools" } } } },
+    "/members/{memberId}/loans": {
+      "get": {
+        "summary": "What a member has out",
+        "parameters": [{ "name": "memberId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "The member's open loans. Empty when nothing is out",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "type": "object", "required": ["toolId", "memberId", "due"], "properties": { "toolId": { "type": "string" }, "memberId": { "type": "string" }, "due": { "type": "string", "format": "date" } } } } } }
+          },
+          "400": { "description": "The request cannot be read" }
+        }
+      }
+    },
     "/loans": {
       "post": {
         "summary": "Lend a tool to a member",
-        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["toolId", "memberId"] } } } },
-        "responses": { "201": { "description": "The loan" }, "404": { "description": "No such tool" }, "409": { "description": "The tool is already out" } }
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["toolId", "memberId"], "properties": { "toolId": { "type": "string" }, "memberId": { "type": "string", "minLength": 1 } } } } } },
+        "responses": { "201": { "description": "The loan" }, "400": { "description": "The request cannot be read, or memberId is not a name", "content": { "application/json": { "schema": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } } } } }, "404": { "description": "No such tool" }, "409": { "description": "The tool is already out, or the member has two tools out", "content": { "application/json": { "schema": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } } } } } }
       }
     }
   }
