@@ -48,3 +48,10 @@ test("a member's open loans are listed with their due dates", async (t) => {
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), [{ toolId: "drill", memberId: "sam", due: "2026-03-08" }]);
 });
+
+test("a member with nothing out gets an empty list", async (t) => {
+  const lend = await app(t);
+  const res = await lend.loansOf("sam");
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), []);
+});
