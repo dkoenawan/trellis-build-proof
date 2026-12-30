@@ -32,8 +32,8 @@ test("a tool that is out cannot be borrowed again", async (t) => {
 
 test("a member with two tools out is refused a third, and nothing is lent", async (t) => {
   const lend = await app(t);
-  await lend({ toolId: "drill", memberId: "sam" });
-  await lend({ toolId: "ladder", memberId: "sam" });
+  assert.equal((await lend({ toolId: "drill", memberId: "sam" })).status, 201);
+  assert.equal((await lend({ toolId: "ladder", memberId: "sam" })).status, 201);
   const refused = await lend({ toolId: "saw", memberId: "sam" });
   assert.equal(refused.status, 409);
   assert.equal(typeof (await refused.json()).error, "string");
@@ -54,4 +54,12 @@ test("a member with nothing out gets an empty list", async (t) => {
   const res = await lend.loansOf("sam");
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), []);
+});
+
+test("a loan without a member's name as text is refused", async (t) => {
+  const lend = await app(t);
+  for (const memberId of [["sam"], 5, "", undefined]) {
+    assert.equal((await lend({ toolId: "drill", memberId })).status, 400);
+  }
+  assert.equal((await lend({ toolId: "drill", memberId: "sam" })).status, 201);
 });

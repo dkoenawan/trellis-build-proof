@@ -14,6 +14,9 @@ export function loansOf(memberId, openLoans) {
 }
 
 export function newLoan(tool, memberId, today, openLoans) {
+  if (typeof memberId !== "string" || memberId === "") {
+    throw new Refused("no_member", "memberId must be a member's name");
+  }
   if (openLoans.some((loan) => loan.toolId === tool.id)) {
     throw new Refused("tool_out", `${tool.name} is already out`);
   }
