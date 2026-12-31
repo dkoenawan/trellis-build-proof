@@ -23,3 +23,10 @@ test("a tool that is out cannot be borrowed again", async (t) => {
   await lend({ toolId: "drill", memberId: "sam" });
   assert.equal((await lend({ toolId: "drill", memberId: "alex" })).status, 409);
 });
+
+test("a loan without a toolId is refused, saying it is required", async (t) => {
+  const lend = await app(t);
+  const res = await lend({ memberId: "sam" });
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { error: "toolId is required" });
+});
