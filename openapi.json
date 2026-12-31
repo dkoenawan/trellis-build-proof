@@ -7,7 +7,7 @@
       "post": {
         "summary": "Lend a tool to a member",
         "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["toolId", "memberId"] } } } },
-        "responses": { "201": { "description": "The loan" }, "404": { "description": "No such tool" }, "409": { "description": "The tool is already out" } }
+        "responses": { "201": { "description": "The loan" }, "400": { "description": "The request cannot be read, or toolId is missing" }, "404": { "description": "No such tool" }, "409": { "description": "The tool is already out" } }
       }
     }
   }
