@@ -9,6 +9,7 @@ export class Refused extends Error {
 }
 
 export function newLoan(tool, memberId, today, openLoans) {
+  if (!memberId) throw new Refused("no_member", "memberId is required");
   if (openLoans.some((loan) => loan.toolId === tool.id)) {
     throw new Refused("tool_out", `${tool.name} is already out`);
   }
