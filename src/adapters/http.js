@@ -18,9 +18,7 @@ export function server(store, today = () => new Date()) {
       if (req.method === "POST" && req.url === "/loans") {
         let raw = "";
         for await (const chunk of req) raw += chunk;
-        const loan = JSON.parse(raw);
-        if (!loan.memberId) return send(400, { error: "memberId is required" });
-        return send(201, lendTool(store, loan, today()));
+        return send(201, lendTool(store, JSON.parse(raw), today()));
       }
       send(404, { error: "no such page" });
     } catch (error) {
