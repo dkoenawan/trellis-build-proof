@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 2
-      - uses: dkoenawan/trellis/check@build/34-build-skill
+      - uses: dkoenawan/trellis/check@main
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 5
