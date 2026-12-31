@@ -23,3 +23,9 @@ test("a tool that is out cannot be borrowed again", async (t) => {
   await lend({ toolId: "drill", memberId: "sam" });
   assert.equal((await lend({ toolId: "drill", memberId: "alex" })).status, 409);
 });
+
+test("a loan with no member is refused, and nothing is lent", async (t) => {
+  const lend = await app(t);
+  assert.equal((await lend({ toolId: "drill" })).status, 400);
+  assert.equal((await lend({ toolId: "drill", memberId: "sam" })).status, 201);
+});
